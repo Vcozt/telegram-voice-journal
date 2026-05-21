@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telegram-voice-journal"
+version = "0.1.0"
+description = "Voice-to-journal pipeline: Telegram voice → Whisper transcription → LLM structuring → markdown memory"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "Vcozt"}]
+keywords = ["telegram", "voice", "journal", "whisper", "memory", "ai-agent"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Chat",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "httpx>=0.25",
+    "click>=8.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff"]
+
+[project.scripts]
+tvj = "tvj.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tvj*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
